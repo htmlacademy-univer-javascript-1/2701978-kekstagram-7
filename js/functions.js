@@ -1,6 +1,8 @@
+// eslint-disable-next-line no-unused-vars
 function lengthStr(str, maxLength){
   return str.length <= maxLength;
 }
+// eslint-disable-next-line no-unused-vars
 function palindrome(str) {
   const cleaned = str.toLowerCase().replace(/\s/g, '');
   const reversed = cleaned.split('').reverse().join('');
