@@ -23,3 +23,6 @@ picturesContainer.addEventListener('click', (evt) => {
     openBigPicture(picture);
   }
 });
+import { initForm } from './form.js';
+
+initForm();
