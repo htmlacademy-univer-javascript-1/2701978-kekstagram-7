@@ -11,7 +11,7 @@ initForm();
 getData()
   .then((data) => {
     renderMiniatures(data);
-    initFilters(data); // ← Показать блок фильтров и добавить обработчики
+    initFilters(data);
   })
   .catch((err) => {
     showErrorMessage();
