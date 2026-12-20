@@ -1,11 +1,13 @@
-
 const PICTURES_CONTAINER = document.querySelector('.pictures');
 const PICTURE_TEMPLATE = document.querySelector('#picture').content.querySelector('.picture');
 
-const renderMiniatures = (pictures) => {
+let pictures = [];
+
+const renderMiniatures = (data) => {
+  pictures = data;
   const fragment = document.createDocumentFragment();
 
-  pictures.forEach((picture) => {
+  data.forEach((picture) => {
     const pictureElement = PICTURE_TEMPLATE.cloneNode(true);
     pictureElement.dataset.id = picture.id;
 
@@ -22,4 +24,7 @@ const renderMiniatures = (pictures) => {
   PICTURES_CONTAINER.appendChild(fragment);
 };
 
-export { renderMiniatures };
+const getPictureById = (id) => pictures.find((p) => p.id === id);
+
+export { renderMiniatures, getPictureById };
+

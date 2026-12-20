@@ -1,6 +1,8 @@
 import { isEscapeKey } from './util.js';
 import { initScale, resetScale } from './scale.js';
 import { initEffects, resetEffects } from './effects.js';
+import { sendData } from './api.js';
+import { showSuccessMessage, showErrorMessage } from './message.js';
 
 const FILE_TYPES = ['jpg', 'jpeg', 'png'];
 
@@ -129,8 +131,22 @@ const initForm = () => {
 
   form.addEventListener('submit', (evt) => {
     evt.preventDefault();
+
     if (pristine.validate()) {
-      closeForm();
+      const submitButton = form.querySelector('.img-upload__submit');
+      submitButton.disabled = true;
+
+      sendData(new FormData(form))
+        .then(() => {
+          closeForm();
+          showSuccessMessage();
+        })
+        .catch(() => {
+          showErrorMessage();
+        })
+        .finally(() => {
+          submitButton.disabled = false;
+        });
     }
   });
 };
