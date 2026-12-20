@@ -1,5 +1,6 @@
-
 import { isEscapeKey } from './util.js';
+import { initScale, resetScale } from './scale.js';
+import { initEffects, resetEffects } from './effects.js';
 
 const FILE_TYPES = ['jpg', 'jpeg', 'png'];
 
@@ -97,6 +98,8 @@ const closeForm = () => {
   document.removeEventListener('keydown', onDocumentKeydown);
   form.reset();
   pristine.reset();
+  resetScale();
+  resetEffects();
 };
 
 const onCancelButtonClick = () => {
@@ -121,6 +124,8 @@ function onDocumentKeydown(evt) {
 const initForm = () => {
   fileInput.addEventListener('change', onFileInputChange);
   cancelButton.addEventListener('click', onCancelButtonClick);
+  initScale();
+  initEffects();
 
   form.addEventListener('submit', (evt) => {
     evt.preventDefault();

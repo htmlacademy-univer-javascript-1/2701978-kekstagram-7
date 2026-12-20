@@ -7,13 +7,14 @@ const renderMiniatures = (pictures) => {
 
   pictures.forEach((picture) => {
     const pictureElement = PICTURE_TEMPLATE.cloneNode(true);
+    pictureElement.dataset.id = picture.id;
 
     const image = pictureElement.querySelector('.picture__img');
     image.src = picture.url;
     image.alt = picture.description;
 
     pictureElement.querySelector('.picture__likes').textContent = picture.likes;
-    pictureElement.querySelector('.picture__comments').textContent = picture.comments;
+    pictureElement.querySelector('.picture__comments').textContent = picture.comments.length;
 
     fragment.appendChild(pictureElement);
   });

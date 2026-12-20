@@ -1,6 +1,7 @@
 import { createPhotos } from './photos.js';
 import { renderMiniatures } from './miniatures.js';
 import { initBigPicture, open as openBigPicture } from './big-picture.js';
+import { initForm } from './form.js';
 
 const pictures = createPhotos(25);
 
@@ -23,6 +24,5 @@ picturesContainer.addEventListener('click', (evt) => {
     openBigPicture(picture);
   }
 });
-import { initForm } from './form.js';
 
 initForm();
