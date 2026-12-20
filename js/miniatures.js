@@ -5,6 +5,10 @@ let pictures = [];
 
 const renderMiniatures = (data) => {
   pictures = data;
+
+  const oldMiniatures = PICTURES_CONTAINER.querySelectorAll('.picture');
+  oldMiniatures.forEach((el) => el.remove());
+
   const fragment = document.createDocumentFragment();
 
   data.forEach((picture) => {

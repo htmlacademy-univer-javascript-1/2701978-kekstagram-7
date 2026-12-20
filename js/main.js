@@ -3,13 +3,15 @@ import { initBigPicture, open as openBigPicture } from './big-picture.js';
 import { initForm } from './form.js';
 import { getData } from './api.js';
 import { showErrorMessage } from './message.js';
+import { initFilters } from './filters.js';
 
 initBigPicture();
 initForm();
 
 getData()
-  .then((pictures) => {
-    renderMiniatures(pictures);
+  .then((data) => {
+    renderMiniatures(data);
+    initFilters(data); // ← Показать блок фильтров и добавить обработчики
   })
   .catch((err) => {
     showErrorMessage();
@@ -24,6 +26,7 @@ picturesContainer.addEventListener('click', (evt) => {
     return;
   }
   evt.preventDefault();
+
   const pictureId = Number(pictureElement.dataset.id);
   const picture = getPictureById(pictureId);
 
