@@ -3,10 +3,11 @@ const COMMENTS_PER_PAGE = 5;
 const bigPicture = document.querySelector('.big-picture');
 const bigPictureImg = bigPicture.querySelector('.big-picture__img img');
 const likesCount = bigPicture.querySelector('.likes-count');
-const commentsCount = bigPicture.querySelector('.comments-count');
 const socialComments = bigPicture.querySelector('.social__comments');
 const socialCaption = bigPicture.querySelector('.social__caption');
 const commentCountBlock = bigPicture.querySelector('.social__comment-count');
+const shownCountElement = bigPicture.querySelector('.social__comment-shown-count');
+const totalCountElement = bigPicture.querySelector('.social__comment-total-count');
 const commentsLoader = bigPicture.querySelector('.comments-loader');
 const closeButton = bigPicture.querySelector('.big-picture__cancel');
 
@@ -35,7 +36,8 @@ const renderComments = () => {
   socialComments.appendChild(fragment);
   shownCommentsCount += nextComments.length;
 
-  commentCountBlock.firstChild.textContent = `${shownCommentsCount} из `;
+  shownCountElement.textContent = shownCommentsCount;
+  totalCountElement.textContent = currentComments.length;
 
   if (shownCommentsCount >= currentComments.length) {
     commentsLoader.classList.add('hidden');
@@ -52,7 +54,6 @@ const resetComments = () => {
 const openBigPicture = (picture) => {
   bigPictureImg.src = picture.url;
   likesCount.textContent = picture.likes;
-  commentsCount.textContent = picture.comments.length;
   socialCaption.textContent = picture.description;
 
   currentComments = picture.comments.slice();
@@ -60,10 +61,6 @@ const openBigPicture = (picture) => {
   renderComments();
 
   commentCountBlock.classList.remove('hidden');
-  commentsLoader.classList.remove('hidden');
-
-  bigPicture.classList.remove('hidden');
-  document.body.classList.add('modal-open');
 };
 
 const closeBigPicture = () => {
@@ -98,6 +95,8 @@ const initBigPicture = () => {
 
 const open = (picture) => {
   openBigPicture(picture);
+  bigPicture.classList.remove('hidden');
+  document.body.classList.add('modal-open');
   document.addEventListener('keydown', onDocumentKeydown);
 };
 

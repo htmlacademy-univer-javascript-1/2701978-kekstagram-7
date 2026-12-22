@@ -15,6 +15,10 @@ getData()
   })
   .catch((err) => {
     showErrorMessage();
+    const dataError = document.createElement('section');
+    dataError.className = 'data-error';
+    dataError.innerHTML = '<h2 class="data-error__title">Не удалось загрузить данные</h2>';
+    document.body.appendChild(dataError);
     // eslint-disable-next-line no-console
     console.error(err.message);
   });

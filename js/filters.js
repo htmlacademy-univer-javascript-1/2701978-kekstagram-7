@@ -39,20 +39,18 @@ const applyFilter = () => {
 const debouncedApplyFilter = debounce(applyFilter, DEBOUNCE_DELAY);
 
 const onFilterChange = (evt) => {
-  if (!evt.target.matches('button')) {
+  const button = evt.target.closest('button');
+  if (!button) {
     return;
   }
-  const filterId = evt.target.id;
-  if (filterId === currentFilter) {
-    return;
-  }
+  const filterId = button.id;
   currentFilter = filterId;
 
   const activeButton = filtersElement.querySelector('.img-filters__button--active');
   if (activeButton) {
     activeButton.classList.remove('img-filters__button--active');
   }
-  evt.target.classList.add('img-filters__button--active');
+  button.classList.add('img-filters__button--active');
   debouncedApplyFilter();
 };
 

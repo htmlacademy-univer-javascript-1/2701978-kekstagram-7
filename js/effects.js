@@ -70,12 +70,11 @@ const applyEffect = (value) => {
   if (currentEffect.name === 'none') {
     image.style.filter = 'none';
     effectLevelContainer.classList.add('hidden');
+    effectLevelValue.value = 0;
     return;
   }
-
   effectLevelContainer.classList.remove('hidden');
-  const filterValue = `${value}${currentEffect.unit}`;
-  image.style.filter = `${currentEffect.filter}(${filterValue})`;
+  image.style.filter = `${currentEffect.filter}(${value}${currentEffect.unit})`;
   effectLevelValue.value = value;
 };
 

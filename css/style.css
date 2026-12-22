@@ -1392,6 +1392,13 @@ main {
   overflow: hidden;
 }
 
+.error {
+  z-index: 10000 !important;
+}
+
+.success {
+  z-index: 10000 !important;
+}
 .hidden {
-  display: none;
+  display: none !important;
 }

@@ -38,6 +38,14 @@ pristine.addValidator(hashtagInput, (v) => { const h = getHashtags(v).map((t) =>
 pristine.addValidator(hashtagInput, (v) => getHashtags(v).length <= MAX_HASHTAGS, `Нельзя больше ${MAX_HASHTAGS} хэштегов`);
 pristine.addValidator(commentInput, (v) => v.length <= MAX_COMMENT_LENGTH, `Длина комментария не больше ${MAX_COMMENT_LENGTH} символов`);
 
+hashtagInput.addEventListener('input', () => {
+  pristine.validate(hashtagInput);
+});
+
+commentInput.addEventListener('input', () => {
+  pristine.validate(commentInput);
+});
+
 const showPreview = (file) => {
   if (objectUrl) {
     URL.revokeObjectURL(objectUrl);
@@ -87,7 +95,9 @@ function onDocumentKeydown(evt) {
     if (document.activeElement === hashtagInput || document.activeElement === commentInput) {
       return;
     }
-    closeForm();
+    if (!document.querySelector('.error')) {
+      closeForm();
+    }
   }
 }
 
