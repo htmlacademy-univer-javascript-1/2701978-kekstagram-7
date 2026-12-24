@@ -10,17 +10,16 @@ const FilterType = {
   DISCUSSED: 'filter-discussed',
 };
 
-const filtersElement = document.querySelector('.img-filters');
+const filters = document.querySelector('.img-filters');
 let currentFilter = FilterType.DEFAULT;
 let pictures = [];
+let activeButton = filters.querySelector('.img-filters__button--active');
+let discussedPictures = [];
 
 const sortRandom = () => [...pictures].sort(() => Math.random() - 0.5).slice(0, RANDOM_PICTURES_COUNT);
 
-const sortDiscussed = () => [...pictures].sort((a, b) => b.comments.length - a.comments.length);
-
 const applyFilter = () => {
   let filteredPictures = [];
-
   switch (currentFilter) {
     case FilterType.DEFAULT:
       filteredPictures = pictures;
@@ -29,35 +28,33 @@ const applyFilter = () => {
       filteredPictures = sortRandom();
       break;
     case FilterType.DISCUSSED:
-      filteredPictures = sortDiscussed();
+      filteredPictures = discussedPictures;
       break;
   }
-
   renderMiniatures(filteredPictures);
 };
 
 const debouncedApplyFilter = debounce(applyFilter, DEBOUNCE_DELAY);
 
-const onFilterChange = (evt) => {
+const onFiltersClick = (evt) => {
   const button = evt.target.closest('button');
   if (!button) {
     return;
   }
-  const filterId = button.id;
-  currentFilter = filterId;
-
-  const activeButton = filtersElement.querySelector('.img-filters__button--active');
+  currentFilter = button.id;
   if (activeButton) {
     activeButton.classList.remove('img-filters__button--active');
   }
   button.classList.add('img-filters__button--active');
+  activeButton = button;
   debouncedApplyFilter();
 };
 
 const initFilters = (data) => {
   pictures = data;
-  filtersElement.classList.remove('img-filters--inactive');
-  filtersElement.addEventListener('click', onFilterChange);
+  discussedPictures = [...pictures].sort((pictureA, pictureB) => pictureB.comments.length - pictureA.comments.length);
+  filters.classList.remove('img-filters--inactive');
+  filters.addEventListener('click', onFiltersClick);
 };
 
 export { initFilters };

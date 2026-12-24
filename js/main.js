@@ -1,11 +1,10 @@
 import { renderMiniatures, getPictureById } from './miniatures.js';
-import { initBigPicture, open as openBigPicture } from './big-picture.js';
+import { open as openBigPicture } from './big-picture.js';
 import { initForm } from './form.js';
 import { getData } from './api.js';
 import { showErrorMessage } from './message.js';
 import { initFilters } from './filters.js';
 
-initBigPicture();
 initForm();
 
 getData()
@@ -30,10 +29,8 @@ picturesContainer.addEventListener('click', (evt) => {
     return;
   }
   evt.preventDefault();
-
   const pictureId = Number(pictureElement.dataset.id);
   const picture = getPictureById(pictureId);
-
   if (picture) {
     openBigPicture(picture);
   }

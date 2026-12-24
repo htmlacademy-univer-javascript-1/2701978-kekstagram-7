@@ -2,7 +2,6 @@ const SCALE_STEP = 25;
 const SCALE_MIN = 25;
 const SCALE_MAX = 100;
 const SCALE_DEFAULT = 100;
-
 const form = document.querySelector('.img-upload__form');
 const scaleSmaller = form.querySelector('.scale__control--smaller');
 const scaleBigger = form.querySelector('.scale__control--bigger');
@@ -11,12 +10,14 @@ const scaleInput = form.querySelector('[name="scale"]');
 const image = form.querySelector('.img-upload__preview img');
 
 const updateScale = (value) => {
-  if (value < SCALE_MIN) {value = SCALE_MIN;}
-  if (value > SCALE_MAX) {value = SCALE_MAX;}
-  scaleValue.value = `${value}%`;
-  if (scaleInput) {
-    scaleInput.value = `${value}%`;
+  if (value < SCALE_MIN) {
+    value = SCALE_MIN;
   }
+  if (value > SCALE_MAX) {
+    value = SCALE_MAX;
+  }
+  scaleValue.value = `${value}%`;
+  scaleInput.value = `${value}%`;
   image.style.transform = `scale(${value / 100})`;
 };
 
@@ -37,4 +38,9 @@ const initScale = () => {
   scaleBigger.addEventListener('click', onBiggerClick);
 };
 
-export { initScale, resetScale };
+const destroyScale = () => {
+  scaleSmaller.removeEventListener('click', onSmallerClick);
+  scaleBigger.removeEventListener('click', onBiggerClick);
+};
+
+export { initScale, destroyScale, resetScale };

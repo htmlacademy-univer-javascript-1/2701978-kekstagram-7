@@ -5,12 +5,10 @@ let pictures = [];
 
 const renderMiniatures = (data) => {
   pictures = data;
-
   const oldMiniatures = PICTURES_CONTAINER.querySelectorAll('.picture');
-  oldMiniatures.forEach((el) => el.remove());
+  oldMiniatures.forEach((miniature) => miniature.remove());
 
   const fragment = document.createDocumentFragment();
-
   data.forEach((picture) => {
     const pictureElement = PICTURE_TEMPLATE.cloneNode(true);
     pictureElement.dataset.id = picture.id;
@@ -24,11 +22,9 @@ const renderMiniatures = (data) => {
 
     fragment.appendChild(pictureElement);
   });
-
   PICTURES_CONTAINER.appendChild(fragment);
 };
 
-const getPictureById = (id) => pictures.find((p) => p.id === id);
+const getPictureById = (id) => pictures.find((picture) => picture.id === id);
 
 export { renderMiniatures, getPictureById };
-
